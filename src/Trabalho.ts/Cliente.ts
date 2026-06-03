@@ -21,61 +21,41 @@ constructor(
     
 }
 MostraCliente():void{
-    window.alert(``)
+    window.alert(`Cliente cadastrado com susseso!
+        Cliente ${this.nome} | Possui idade ${this.idade} | Possuidor do CPF ${this.CPF} | Mora ${this.Endereço} | Possuir as medidas ${this.medidas}`)
 }
 
 }
 
-let nomeClient:string,idade_client:number,CPF_client:number,Endereço_client:string,medidas_client:string
+let listaClient:Cliente[] = []
+let novoCliente:Cliente
 let continuar=""
 
 while(continuar!="N"){
-nomeClient=String(prompt("Informe o seu nome: "))
-idade_client=Number(prompt("Informe sua idade: "))
-CPF_client=Number(prompt("Informe seu CPF: "))
-medidas_client=String(prompt("Informe as suas Medidas: "))
-continuar=String(prompt("Quer cadastrar outro cliente? "))
 
-let novoCliente:Cliente = new Cliente(nomeClient,idade_client,CPF_client,Endereço_client,medidas_client)
+    let nomeClient:string,idade_client:number,CPF_client:string,Endereço_client:string,medidas_client:string
+
+    nomeClient=String(prompt("Informe o seu nome: "))
+    idade_client=Number(prompt("Informe sua idade: "))
+    CPF_client=String(prompt("Informe seu CPF: "))
+    Endereço_client=String(prompt("Informe o endereço seu endereço: "))
+    medidas_client=String(prompt("Informe as suas Medidas: "))
+    
+
+    novoCliente = new Cliente(nomeClient,idade_client,CPF_client,Endereço_client,medidas_client)
+
+    listaClient.push(novoCliente)
+
+
+    continuar=String(prompt("Quer cadastrar outro cliente? S-sim ou N-não ")).toLocaleUpperCase()
+
+
+    for(let clin of listaClient){
+        clin.MostraCliente()
+    }
 }
 
 
-let listaClient [] = []
-
-
-
-
-
-
-
-
-
-
-
-class Roupas{
-
-        material:string
-        preço:number
-        modelo:string|number
-        marka:string
-        tamanho:string
-        
-
-        constructor(
-
-            materia:string,valor:number,modelo:string|number,marka_rou:string,tamanho_cliente:string,
-
-        ){
-            this.material=materia
-            this.preço=valor
-            this.modelo=modelo
-            this.marka=marka_rou
-            this.tamanho=tamanho_cliente
-            
-        }
-    }
-
-    
 
 
 }

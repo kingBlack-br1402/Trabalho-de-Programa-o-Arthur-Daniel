@@ -27,6 +27,6 @@ class Cliente{
 }
 let novoCliente:Cliente = new Cliente("Maria","0496658565471","maria@gmail.com","40028922",80030)
 
-let lista:Cliente[] = ["0"]
+let lista:Cliente[] = []
 
 }
